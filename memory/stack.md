@@ -1,14 +1,15 @@
 # Stack & Deployment
 
 ## Git
-- Remote: `git@github.com:sol2k/drjyotsanabajaj-website.git` (SSH).
-- Deploy key: `kimi-agent-drjyotsana` (ed25519) — user must add to GitHub → repo Settings → Deploy keys → **Allow write access**.
-- Branch: `main`. Push to `main` triggers deploy.
+- Remote: `git@github.com:sol2k/drjyotsanabajaj-website.git` (SSH). ✅ Connected — deploy key `kimi-agent-drjyotsana` (ed25519) added by user with write access on 2026-12-23.
+- Branch: `main`. Push to `main` triggers Hostinger auto-deploy. ✅ Live since 2026-12-23.
 - Local clone: `/mnt/agents/output/drjyotsanabajaj-website/`.
+- Git identity: Kimi Agent <kimi-agent@drjyotsanabajaj.com>.
 
-## Hosting
-- Hostinger shared hosting. Auto-deploy via hPanel → Git (connect GitHub repo → set deploy path to `public_html` → enable auto-deploy on push). **Status: not yet configured — needs hPanel access.**
-- Alternative: GitHub Action deploying over FTP/SSH (needs secrets in repo settings: FTP_HOST, FTP_USER, FTP_PASS). Prefer hPanel Git if available on the plan.
+## Hosting (Hostinger)
+- Auto-deploy: hPanel Git connected to repo, deploys on push to `main`. ✅ Active.
+- **Cache rule: clear Hostinger cache after EVERY push.** Tell user to purge via hPanel (Websites → Manage → Performance/Cache) or use LiteSpeed Purge if available; always mention cache-clearing when reporting a deploy.
+- Alternative (if Git deploy fails): GitHub Action over FTP/SSH with secrets FTP_HOST/FTP_USER/FTP_PASS in repo settings.
 
 ## Site stack (default, confirm before building)
 - Static HTML/CSS/JS — fastest, cheapest on shared hosting, zero build step.

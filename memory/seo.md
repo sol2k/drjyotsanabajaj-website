@@ -8,6 +8,9 @@
 - Mobile-first, Core Web Vitals: LCP <2.5s, CLS <0.1, images lazy-loaded + compressed (WebP).
 - Internal links between related pages/services/blog posts.
 
+## Sitemap rule (user-mandated)
+- **Update `sitemap.xml` every time a new article/page is created** — never defer. Add URL + `<lastmod>` in the same commit as the new content, before pushing. Same for removing pages.
+
 ## Local SEO (critical for a doctor/clinic)
 - NAP (Name, Address, Phone) identical everywhere: site footer, Google Business Profile, directories.
 - `LocalBusiness`/`Physician` JSON-LD schema with address, geo, opening hours.
