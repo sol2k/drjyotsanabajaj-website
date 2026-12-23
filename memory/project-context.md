@@ -15,3 +15,6 @@ Build + market a professional website for **Dr Jyotsana Bajaj**. Marketing = SEO
 
 ## Golden rule
 Before writing ANY copy about Dr Bajaj, get real facts from user. No invented degrees, affiliations, or claims.
+
+## Domain (user-confirmed 2026-12-23)
+Live domain is **https://bajajwomenhospital.com**. All canonicals, OG tags, schema, sitemap.xml and robots.txt use it. The temporary moccasin-buffalo hostingersite URL is retired; never use it again.
