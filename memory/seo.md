@@ -1,31 +1,29 @@
-# SEO Strategy — Dr Jyotsana Bajaj Website
+# SEO Strategy — Dr Jyotsana Bajaj Website (kimi-seo method adapted)
+
+## Workflow surface (run as checklists)
+- New page → title ≤60 / meta ≤155 / one H1 keyword+location / alt text / schema / internal links.
+- Site health → full audit: technical + E-E-A-T content + schema + sitemap + images → one prioritized plan.
+- New article → content-brief FIRST (keyword, outline, internal links) → then write.
+- Local → GBP, citations (NAP consistency), reviews, map pack.
+- GEO/AI search → question-based titles, direct answer in first 100 words, FAQPage schema, citable passages.
+- Audits → write real markdown reports, not chat-only summaries.
+
+## Method rules
+- Every recommendation is falsifiable: "how would we know this failed?" + a leading indicator.
+- Google primary sources only. INP replaced FID (2024) — never cite FID.
+- E-E-A-T: Experience (first-hand photos, case studies) > Expertise (credentials) > Authority > Trust (NAP, HTTPS, dates). YMYL: medical content = highest bar.
 
 ## Non-negotiables (every page)
-- Unique `<title>` (≤60 chars) + meta description (≤155 chars), written for humans first.
-- One H1 per page containing the primary keyword + location, e.g. "Dietitian in [City] | Dr Jyotsana Bajaj".
-- Clean URLs: `/services/weight-management`, not `/page?id=12`.
-- Alt text on every image, descriptive filenames (`dr-jyotsana-bajaj-clinic.jpg`).
-- Mobile-first, Core Web Vitals: LCP <2.5s, CLS <0.1, images lazy-loaded + compressed (WebP).
-- Internal links between related pages/services/blog posts.
+- Unique title + meta, one H1, clean URLs, alt text, WebP + lazy-load, mobile-first CWV (LCP <2.5s, CLS <0.1), internal links.
 
 ## Sitemap rule (user-mandated)
-- **Update `sitemap.xml` every time a new article/page is created** — never defer. Add URL + `<lastmod>` in the same commit as the new content, before pushing. Same for removing pages.
+- Update `sitemap.xml` in the SAME commit as every new article/page (URL + `<lastmod>`), before pushing.
 
-## Local SEO (critical for a doctor/clinic)
-- NAP (Name, Address, Phone) identical everywhere: site footer, Google Business Profile, directories.
-- `LocalBusiness`/`Physician` JSON-LD schema with address, geo, opening hours.
-- City + specialty keywords in titles, H1s, and naturally in copy. One topic per page — no keyword stuffing.
-- Encourage Google reviews; add review/testimonial section with schema markup.
+## Local SEO
+- NAP identical everywhere. `Physician`/`LocalBusiness` JSON-LD. City + specialty keywords natural, one topic per page.
 
 ## Content plan
-- Service pages: one per service (weight management, diabetes, PCOS, thyroid, child nutrition, etc. — confirm actual services).
-- Blog: answer real patient questions ("best diet for...", "foods to avoid for..."). 2–4 posts/month.
-- Each blog post: question-style title, direct answer in first 100 words, FAQ section with FAQPage schema.
+- One service page per service (confirm list with user). Blog: real patient questions, 2–4 posts/month, FAQ schema.
 
 ## Technical
-- `sitemap.xml` + `robots.txt` committed to repo root. Submit sitemap to Google Search Console.
-- HTTPS everywhere, no mixed content. Canonical tags if content is near-duplicated.
-- Track: Google Search Console + GA4 (or lightweight Plausible). Verify ownership, report monthly.
-
-## Off-page (later phase)
-- Google Business Profile optimization, consistent listings on healthcare directories (Practo, Justdial etc. if India-based — confirm region first).
+- `sitemap.xml` + `robots.txt` in repo root; submit to Search Console when domain live. GSC + GA4/Plausible; monthly report.

@@ -1,19 +1,19 @@
-# Skills — Working Rules for This Project
+# Skills — Working Rules (humanize method adapted)
 
-## Workflow
-1. Check memory files first (context, stack, seo, design, unslop). Never re-ask what's recorded.
-2. Build → verify locally (open/render pages, check links, mobile widths) → commit → push to `main` → Hostinger auto-deploys.
-3. Small, frequent commits. Message format: `type: summary` (feat/fix/content/style/seo).
-4. Never commit secrets (FTP passwords, API keys) to git. Store deploy secrets only in Hostinger/hPanel or GitHub Secrets.
-5. After any task, update the relevant memory .md if anything durable changed (new facts, decisions, credentials location, URLs).
+## Plan-first workflow
+1. Non-trivial build starts with a short written plan: goal, pages/sections, content needed, design decisions, SEO targets. User confirms → then code.
+2. Flow: draft → structured plan → refine against feedback → implement → review pass → ship.
+3. Iterate in rounds: build → review against plan + critique → fix → then commit. No unreviewed one-shot dumps.
+4. Plans and replies speak like a person: no filler, no buzzwords.
 
-## Efficiency (user demands low token use, high output)
-- No fluff in replies or code. No redundant comments, no unused files, no repeated explanations.
-- Prefer editing existing files over creating new ones. One file > three.
-- Batch questions to user: ask everything in one message, not drip-feed.
-- Give decisions with reasoning in ≤3 lines each; skip disclaimers.
+## Standard workflow
+1. Check memory files first (context, stack, seo, design, unslop, impeccable). Never re-ask what's recorded.
+2. Build → verify locally (desktop + mobile width) → critique/audit pass → commit → push `main` → Hostinger deploys → remind user to purge cache.
+3. Small commits: `type: summary`. Never commit secrets; record only where credentials live.
+4. After any task, update the relevant memory .md if anything durable changed.
+
+## Efficiency
+- No fluff in replies or code. Prefer editing over creating. Batch questions in one message. Decisions ≤3 lines of reasoning.
 
 ## Quality bar
-- If a page/component isn't checked in a browser at mobile + desktop width, it's not done.
-- Ship complete, working features — no placeholders, no TODO stubs, no dead links/buttons.
-- English is the site's default language unless user says otherwise; tone rules in unslop.md apply.
+- Unrendered at mobile + desktop = not done. No placeholders, no dead links/buttons. English default.
