@@ -1,0 +1,12 @@
+{
+  "name": "Bajaj IVF — Fertility & Women's Clinic, Noida",
+  "short_name": "Bajaj IVF",
+  "description": "IVF, IUI, PCOS and women's wellness care in Sector 104, Noida. Dr. Jyotsana Bajaj.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d2b21",
+  "theme_color": "#0d2b21",
+  "icons": [
+    { "src": "/assets/img/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

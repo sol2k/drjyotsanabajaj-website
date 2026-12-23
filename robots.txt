@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /memory/
+
+Sitemap: https://moccasin-buffalo-530326.hostingersite.com/sitemap.xml
