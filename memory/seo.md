@@ -1,29 +1,30 @@
 # SEO Strategy — Dr Jyotsana Bajaj Website (kimi-seo method adapted)
 
-## Workflow surface (run as checklists)
-- New page → title ≤60 / meta ≤155 / one H1 keyword+location / alt text / schema / internal links.
-- Site health → full audit: technical + E-E-A-T content + schema + sitemap + images → one prioritized plan.
-- New article → content-brief FIRST (keyword, outline, internal links) → then write.
+## Workflow surface (kimi-seo commands, run as checklists)
+- New page → page-level: title ≤60 / meta ≤155 / one H1 with keyword+location / alt text / schema / internal links.
+- Site health → full audit: technical (9 categories) + content E-E-A-T + schema + sitemap + images → one prioritized action plan.
+- New article → content-brief FIRST (target keyword, outline, internal links) → then write.
 - Local → GBP, citations (NAP consistency), reviews, map pack.
-- GEO/AI search → question-based titles, direct answer in first 100 words, FAQPage schema, citable passages.
-- Audits → write real markdown reports, not chat-only summaries.
+- GEO/AI search → question-based titles, direct answer in first 100 words, FAQPage schema, citable self-contained passages.
+- Reports → write real markdown reports (audit/schema/geo) when auditing, not chat-only summaries.
 
-## Method rules
-- Every recommendation is falsifiable: "how would we know this failed?" + a leading indicator.
-- Google primary sources only. INP replaced FID (2024) — never cite FID.
-- E-E-A-T: Experience (first-hand photos, case studies) > Expertise (credentials) > Authority > Trust (NAP, HTTPS, dates). YMYL: medical content = highest bar.
+## Method rules (kimi-seo)
+- Every recommendation is falsifiable: include "how would we know this failed?" + a leading indicator.
+- Ground claims in Google primary sources (Search Essentials, QRG, AI Optimization Guide). No deprecated metrics: INP replaced FID (2024) — never cite FID.
+- E-E-A-T: Experience (first-hand photos, case studies) > Expertise (credentials) > Authority (citations) > Trust (NAP, HTTPS, dates). YMYL: medical content held to the highest bar.
 
 ## Non-negotiables (every page)
-- Unique title + meta, one H1, clean URLs, alt text, WebP + lazy-load, mobile-first CWV (LCP <2.5s, CLS <0.1), internal links.
+- Unique title + meta description, one H1, clean extensionless URLs (/page, never /page.html), canonical + OG on https://bajajwomenhospital.com, alt text, WebP + lazy-load, mobile-first CWV (LCP <2.5s, CLS <0.1), internal links.
 
 ## Sitemap rule (user-mandated)
 - Update `sitemap.xml` in the SAME commit as every new article/page (URL + `<lastmod>`), before pushing.
 
-## Local SEO
-- NAP identical everywhere. `Physician`/`LocalBusiness` JSON-LD. City + specialty keywords natural, one topic per page.
+## Local SEO (critical for a doctor/clinic)
+- NAP identical everywhere. `Physician`/`MedicalClinic` JSON-LD (address, geo, hours, sameAs). City + specialty keywords natural in titles/H1/copy — one topic per page.
+- Reviews: Google Business Profile + on-site links to real Google reviews (never fake quotes).
 
 ## Content plan
-- One service page per service (confirm list with user). Blog: real patient questions, 2–4 posts/month, FAQ schema.
+- One service page per service. Blog answers real patient questions, 2–4 posts/month, question-style titles, direct answer early, FAQ schema.
 
 ## Technical
-- `sitemap.xml` + `robots.txt` in repo root; submit to Search Console when domain live. GSC + GA4/Plausible; monthly report.
+- `sitemap.xml` + `robots.txt` in repo root; submit to Search Console (domain: bajajwomenhospital.com). HTTPS only. Track via GSC + GA4/Plausible; report monthly.

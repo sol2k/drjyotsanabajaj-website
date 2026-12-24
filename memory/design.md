@@ -1,29 +1,35 @@
-# Design System — Dr Jyotsana Bajaj Website
+# Design System — Bajaj IVF Website
 
 ## Direction
-Calm, trustworthy, medical-but-warm. Clarity beats cleverness. No dark patterns, no aggressive popups.
+Warm, trustworthy, medical-but-warm. Clarity beats cleverness. No dark patterns, no aggressive popups.
 
-## Aesthetic anchor (pick ONE per brief, commit to its tokens)
-Anchor = locked palette + typeface + texture tokens. If the render drifts outside the anchor, it didn't hold.
-- **Recommended: Organic** — earth tones (sage, clay, terracotta, ochre — never cream), humanist serif or warm sans, rounded corners, subtle grain. Fits a nutrition/wellness practice.
-- Alternative: **Swiss** — pure white, grotesque sans, single strong accent, visible grid.
-- Bias toward the unexpected pairing; commit, don't blend.
+## Anchor: Organic
+Earth-warm palette, humanist serif, rounded corners, soft organic blob/peach shapes. Anchor tokens locked; if render drifts, anchor didn't hold.
 
-## Palette (default until user confirms — Organic-leaning)
-- Primary: deep teal/green `#0F766E` · Accent: warm clay/gold `#C2703D` / `#E8A04C` (CTAs only)
-- Neutrals: off-white `#FAFAF7` background, `#1A1A1A` text · Contrast ≥4.5:1 for all text.
+## Palette (SAMPLED FROM BRAND SCREENSHOT 2026-12-23 — this is the real identity, NOT green)
+- CTA orange `#F08F35` (button fills, ECG line, accents; dark-brown text #3A2410 on top)
+- Terracotta `#985C5A` (eyebrows, italic accent words, quote marks)
+- Ink `#463832` headings, `#6F584C` body-soft
+- Dark cocoa `#33211B` → `#4A2F24` (footer, topbar, page heroes, CTA band, mobile menu)
+- Cream `#FDF9F5` page ground; peach tints `#FAF0E7`, `#FBE3CF`; hairlines `#EFDFCE`
+- Links: burnt orange `#B05E14` (4.5:1 on cream), hover `#8A4706`
+- Old green palette was WRONG (sampled WP defaults by mistake — never reuse). No green anywhere, including buttons (WhatsApp buttons are cocoa .btn-wa; in the dark mobile menu they are peach-outlined ghost buttons).
 
 ## Typography
-- Headings: friendly serif (Fraunces) or humanist sans (Outfit). Body: readable sans, NOT Inter-everywhere.
-- Body 16–18px, line-height 1.6. Max 2 families, system fallbacks, font-display: swap.
+- Headings: Fraunces (serif, weight 560–640). Body: Outfit 16–18px, line-height 1.6. font-display: swap. NOT Inter.
 
 ## Layout rules
-- Max width 1100–1200px, generous whitespace. Mobile-first: hamburger nav <768px, 44px+ touch targets.
-- Every page ends with a clear CTA (book / call / WhatsApp). Real photos > stock, always.
+- Max width 1180px, generous whitespace. Mobile-first: hamburger <1060px, 44px+ targets.
+- Every page ends with a CTA (call / WhatsApp). Real photos > stock.
+- Signature detail: ECG heartbeat line (orange on light, mint-peach glow on cocoa) + peach orbs.
 
 ## Components
-- Sticky header with phone + "Book Appointment". Trust signals near top (real numbers only).
-- Testimonials, services grid, FAQ accordion, contact form + map embed. Footer: NAP identical everywhere.
+- Sticky glass header with phone + orange "Book Appointment" (dark text) button.
+- Light hero (cream + peach radial glows), cocoa interior page-heroes, white heart-card with ECG.
+- Trust signals near top: 5.0 Google rating, 69 reviews (real data only).
+- Services grid (orange-underline hover cards), process steps with outlined numerals, FAQ accordion (details/summary).
+- Footer: NAP identical everywhere, hours, socials, medical disclaimer. Logo on white .logo-tile.
+- Mobile menu: full-width stacked link rows (.mobile-menu nav flex-column, a display:block), full-width CTA buttons, .brand-name nowrap.
 
 ## Motion
-Subtle only: fade-up on scroll, hover states. Respect `prefers-reduced-motion`.
+Reveal-on-scroll fade-up (JS-gated, content visible without JS), counters, ECG draw-on-scroll, orb float. Transform/opacity only. Respect prefers-reduced-motion.

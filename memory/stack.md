@@ -1,27 +1,31 @@
 # Stack & Deployment
 
 ## Git
-- Remote: `git@github.com:sol2k/drjyotsanabajaj-website.git` (SSH). ✅ Connected — deploy key `kimi-agent-drjyotsana` (ed25519) added by user with write access on 2026-12-23.
-- Branch: `main`. Push to `main` triggers Hostinger auto-deploy. ✅ Live since 2026-12-23.
-- Local clone: `/mnt/agents/output/drjyotsanabajaj-website/`.
-- Git identity: Kimi Agent <kimi-agent@drjyotsanabajaj.com>.
+- Remote: `git@github.com:sol2k/drjyotsanabajaj-website.git` (SSH). Branch `main`. Push triggers Hostinger auto-deploy (active since 2026-12-23).
+- Local clone: `/mnt/agents/output/drjyotsanabajaj-website/`. NOTE: sandbox resets wipe `.git` and `~/.ssh` — re-init (`git init -b main`, add remote, fetch, `git reset --soft origin/main`) when missing.
+- Git identity: pass `-c user.name="Kimi Agent" -c user.email="kimi-agent@drjyotsanabajaj.com"` per commit.
+
+## SSH deploy key (v2, 2026-12-24) — SANDBOX RECOVERY
+- Private key persisted at `/mnt/agents/.keys/kimi-agent-drjyotsana` (comment kimi-agent-drjyotsana-v2); public key added as a deploy key with write access.
+- After any sandbox reset, restore SSH with:
+  `mkdir -p ~/.ssh && printf 'Host github.com\n  IdentityFile /mnt/agents/.keys/kimi-agent-drjyotsana\n  IdentitiesOnly yes\n' > ~/.ssh/config && chmod 600 ~/.ssh/config && ssh-keyscan github.com >> ~/.ssh/known_hosts`
+  then `ssh -T git@github.com` should greet sol2k/drjyotsanabajaj-website.
+
+## AUTOMATIC CACHE PURGE (user rule 2026-12-24: clear cache on every deployment, Kimi does it — never ask the user to purge manually)
+After EVERY `git push`:
+1. Bump asset version stamps BEFORE committing: `?v=YYYYMMDDx` on `/assets/css/style.css` and `/assets/js/main.js` references in all *.html, so browsers never serve stale assets.
+2. Poll `curl -s "https://bajajwomenhospital.com/cache-refresh.php?key=bajaj-refresh-9f27c4d1"` every ~20s until it returns "cache purged" (404 = deploy not finished). The endpoint emits `X-LiteSpeed-Purge: *` which clears the Hostinger/LiteSpeed server cache. Not linked anywhere; 404 without the key. First live purge succeeded 2026-12-24.
 
 ## Hosting (Hostinger)
-- Auto-deploy: hPanel Git connected to repo, deploys on push to `main`. ✅ Active.
-- **Cache rule: clear Hostinger cache after EVERY push.** Tell user to purge via hPanel (Websites → Manage → Performance/Cache) or use LiteSpeed Purge if available; always mention cache-clearing when reporting a deploy.
-- Alternative (if Git deploy fails): GitHub Action over FTP/SSH with secrets FTP_HOST/FTP_USER/FTP_PASS in repo settings.
+- hPanel Git auto-deploy on push to `main` (deploys within ~1 min). Live domain: https://bajajwomenhospital.com. Clean URLs verified live: /about 200, /about.html 301, /services 200.
+- Alternative if Git deploy fails: GitHub Action over FTP/SSH with secrets FTP_HOST/FTP_USER/FTP_PASS.
 
-## Site stack (default, confirm before building)
-- Static HTML/CSS/JS — fastest, cheapest on shared hosting, zero build step.
-- Single shared CSS file, vanilla JS, no frameworks unless a need appears.
-- Assets: compressed WebP images, lazy loading.
-- Contact form: Hostinger-formmail-compatible or formsubmit endpoint (no backend on shared hosting).
+## Site stack
+- Static HTML/CSS/JS, single shared CSS, vanilla JS, no build step. Compressed WebP images, lazy loading.
+- PHP available on Hostinger (used by cache-refresh.php).
+
+## Verification
+- /tmp scripts (verify_site.py, clean_server.py) are wiped with the sandbox; recreate as needed. Local test server must emulate clean URLs (/page -> /page.html) since python http.server ignores .htaccess.
 
 ## Credentials
-- Never stored in git. If user shares Hostinger/GitHub tokens in chat, use them for the session and record only WHERE they live (e.g. "in GitHub Secrets"), never the values.
-
-## Auto cache purge (2026-12-24)
-After every push, call `https://bajajwomenhospital.com/cache-refresh.php?key=bajaj-refresh-9f27c4d1` (sends X-LiteSpeed-Purge: *) and bump `?v=` on CSS/JS refs before committing. Never ask the user to purge manually.
-
-## SSH key v2 (2026-12-24)
-v1 key lost in sandbox reset. New private key at /mnt/agents/.keys/kimi-agent-drjyotsana; if push fails, re-add public key in GitHub repo Settings > Deploy keys.
+- Never stored in git. Record only WHERE secrets live, never the values (except the cache-purge key, which is already public in the repo by design).

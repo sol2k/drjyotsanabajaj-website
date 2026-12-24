@@ -13,7 +13,7 @@
 - **audit** — technical check ranked P0 (blocking) → P3 (polish): accessibility, contrast, performance, responsive behavior.
 - Narrow targets beat whole-page glances: review one section closely.
 
-## Slop detector tells (self-check before every commit)
+## Slop detector tells (63-rule engine, adapted — self-check before every commit)
 Never ship: Inter-for-everything · purple-to-blue gradients · cards nested in cards · gray text on colored backgrounds · rounded-square icon tile above every heading · cramped/inconsistent padding · skipped heading levels · tiny text · low contrast text on busy backgrounds.
 
 ## Project rule
