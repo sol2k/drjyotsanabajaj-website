@@ -37,3 +37,6 @@ Files stay .html on disk, but ALL links/canonicals/OG/breadcrumbs/sitemap are ex
 - Repo root = public_html; /memory/ is blocked from public via .htaccess + robots.
 - Pages are plain static files, edit in place.
 - After every push: Kimi auto-purges the Hostinger cache (see stack.md) and updates sitemap.xml in the same commit as any new page.
+
+## Doctor credentials (user-confirmed 2026-12-28)
+MBBS, MS (OBGY), MRCOG (Part I), Fellowship in Reproductive Medicine. 18+ years experience, 10,000+ successful fertility cases. Former consultant: Cloudnine, Max, Artemis. Special interests: recurrent IVF failure, recurrent pregnancy loss, poor ovarian reserve, male infertility, fertility preservation, minimally invasive gynaec procedures. Template artifacts on old site (Paul Packard signature, Michelle Obama quote) are NOT real, never copy.
