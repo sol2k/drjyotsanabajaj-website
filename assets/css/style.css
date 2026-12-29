@@ -294,7 +294,7 @@ section { position: relative; }
 
 /* ---------- testimonials ---------- */
 .reviews { padding: 96px 0; }
-.review-shell { position: relative; max-width: 820px; margin-inline: auto; }
+.review-shell { position: relative; max-width: 820px; margin-inline: auto; overflow: hidden; }
 .review-track { display: flex; gap: 0; transition: transform .55s var(--ease); }
 .review {
   flex: 0 0 100%; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg);
