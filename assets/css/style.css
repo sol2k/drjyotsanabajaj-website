@@ -295,7 +295,7 @@ section { position: relative; }
 /* ---------- testimonials ---------- */
 .reviews { padding: 96px 0; }
 .review-shell { position: relative; max-width: 820px; margin-inline: auto; overflow: hidden; }
-.review-track { display: flex; gap: 0; transition: transform .55s var(--ease); }
+.review-track { display: flex; gap: 0; align-items: flex-start; transition: transform .55s var(--ease), height .4s var(--ease); padding-bottom: 26px; }
 .review {
   flex: 0 0 100%; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg);
   padding: 40px 44px; box-shadow: var(--shadow-1); text-align: center;
@@ -304,7 +304,7 @@ section { position: relative; }
 .review .stars svg { width: 20px; height: 20px; }
 .review blockquote { font-family: var(--font-display); font-size: clamp(1.15rem, 2.4vw, 1.45rem); font-weight: 500; line-height: 1.45; margin: 0 0 18px; color: var(--ink); }
 .review cite { font-style: normal; font-weight: 650; color: var(--primary-dk); font-size: .95rem; }
-.review-nav { display: flex; justify-content: center; gap: 12px; margin-top: 28px; }
+.review-nav { display: flex; justify-content: center; gap: 12px; margin-top: 8px; }
 .review-nav[hidden], .review-dots[hidden] { display: none; }
 .review-dots { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
 .review-dots button {
@@ -312,6 +312,11 @@ section { position: relative; }
   background: var(--line); cursor: pointer; transition: background .2s, width .25s var(--ease);
 }
 .review-dots button.active { background: var(--primary); width: 22px; }
+@media (max-width: 640px) {
+  .review { padding: 26px 18px; }
+  .review blockquote { font-size: 1.02rem; line-height: 1.5; }
+  .review cite { font-size: .86rem; }
+}
 .review-nav button {
   width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line); background: var(--white);
   cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--primary);

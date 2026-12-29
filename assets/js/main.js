@@ -114,9 +114,13 @@
         }
       }
     }
+    function fit() {
+      track.style.height = slides[i].offsetHeight + "px";
+    }
     function go(n) {
       i = (n + slides.length) % slides.length;
       track.style.transform = "translateX(-" + (i * 100) + "%)";
+      track.style.height = slides[i].offsetHeight + "px";
       dots.forEach(function (b, idx) { b.classList.toggle("active", idx === i); });
     }
     function restart() {
@@ -126,6 +130,9 @@
     if (prev) prev.addEventListener("click", function () { go(i - 1); restart(); });
     if (next) next.addEventListener("click", function () { go(i + 1); restart(); });
     shell.addEventListener("pointerdown", function () { if (auto) clearInterval(auto); });
+    window.addEventListener("resize", fit);
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(fit); }
+    window.addEventListener("load", fit);
     go(0);
     restart();
   }
