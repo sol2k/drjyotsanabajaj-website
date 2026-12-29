@@ -86,7 +86,10 @@ if ($result) {
 if (is_file($CACHE_FILE)) {
     $cached = json_decode((string) file_get_contents($CACHE_FILE), true);
     if (is_array($cached) && isset($cached['rating'], $cached['count'])) {
+        @touch($CACHE_FILE); // rate-limit retries to one per CACHE_TTL
         serve($cached, false);
     }
 }
+// Cache the fallback so Google is only re-queried every CACHE_TTL, not per visitor.
+@file_put_contents($CACHE_FILE, json_encode($FALLBACK));
 serve($FALLBACK, false);
