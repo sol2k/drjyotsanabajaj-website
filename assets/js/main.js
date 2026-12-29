@@ -67,6 +67,7 @@
           var eased = 1 - Math.pow(1 - p, 3);
           el.textContent = Math.round(target * eased) + suffix;
           if (p < 1) requestAnimationFrame(step);
+          else { var st = el.closest(".stat"); if (st) st.setAttribute("data-counted", "1"); }
         }
         requestAnimationFrame(step);
       });
@@ -94,15 +95,58 @@
     var slides = track.children;
     var prev = document.querySelector("[data-review-prev]");
     var next = document.querySelector("[data-review-next]");
-    var i = 0;
+    var nav = document.querySelector("[data-review-nav]");
+    var dotsBox = document.querySelector("[data-review-dots]");
+    var i = 0, dots = [], auto = null;
+    if (slides.length > 1) {
+      if (nav) nav.hidden = false;
+      if (dotsBox) {
+        dotsBox.hidden = false;
+        for (var d = 0; d < slides.length; d++) {
+          (function (idx) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.setAttribute("aria-label", "Go to review " + (idx + 1));
+            b.addEventListener("click", function () { go(idx); restart(); });
+            dotsBox.appendChild(b);
+            dots.push(b);
+          })(d);
+        }
+      }
+    }
     function go(n) {
       i = (n + slides.length) % slides.length;
       track.style.transform = "translateX(-" + (i * 100) + "%)";
+      dots.forEach(function (b, idx) { b.classList.toggle("active", idx === i); });
     }
-    if (prev) prev.addEventListener("click", function () { go(i - 1); });
-    if (next) next.addEventListener("click", function () { go(i + 1); });
-    var auto = setInterval(function () { go(i + 1); }, 6500);
-    shell.addEventListener("pointerdown", function () { clearInterval(auto); });
+    function restart() {
+      if (auto) clearInterval(auto);
+      if (slides.length > 1) auto = setInterval(function () { go(i + 1); }, 6500);
+    }
+    if (prev) prev.addEventListener("click", function () { go(i - 1); restart(); });
+    if (next) next.addEventListener("click", function () { go(i + 1); restart(); });
+    shell.addEventListener("pointerdown", function () { if (auto) clearInterval(auto); });
+    go(0);
+    restart();
+  }
+
+  /* live Google rating feed */
+  if (window.fetch) {
+    fetch("google-rating.php", { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || !d.count) return;
+        document.querySelectorAll("[data-g-count]").forEach(function (el) { el.textContent = d.count; });
+        if (d.rating) {
+          document.querySelectorAll("[data-g-rating]").forEach(function (el) { el.textContent = d.rating; });
+        }
+        document.querySelectorAll("[data-g-stat]").forEach(function (el) {
+          el.setAttribute("data-count", d.count);
+          var done = el.closest(".stat");
+          if (done && done.getAttribute("data-counted") === "1") el.textContent = d.count;
+        });
+      })
+      .catch(function () { /* keep static values */ });
   }
 
   /* footer year */
